@@ -506,15 +506,12 @@ export const qrcode = function(typeNumber, errorCorrectionLevel) {
     cellSize = cellSize || 2;
     margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
 
-    // Compose alt property surrogate
-    alt = (typeof alt === 'string') ? {text: alt} : alt || {};
-    alt.text = alt.text || null;
-    alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
-
-    // Compose title property surrogate
-    title = (typeof title === 'string') ? {text: title} : title || {};
-    title.text = title.text || null;
-    title.id = (title.text) ? title.id || 'qrcode-title' : null;
+    const label = function(value, defaultId) {
+      const text = (typeof value === 'string') ? value : value && value.text;
+      return {text: text, id: text ? value.id || defaultId : null};
+    };
+    alt = label(alt, 'qrcode-description');
+    title = label(title, 'qrcode-title');
 
     const size = _this.getModuleCount() * cellSize + margin * 2;
     let c, mc, r, mr, qrSvg='', rect;

@@ -33,6 +33,17 @@ describe('QRCode', function(){
 		expect(qrcode instanceof Function).to.be.true;
 	});
 
+	it('should render SVG labels without modifying their options', function(){
+		const qr = qrcode(1, 'L');
+		qr.addData('test');
+		qr.make();
+		const alt = Object.freeze({text: 'Details'});
+		const title = Object.freeze({text: 'Scan', id: 'custom'});
+		const svg = qr.createSvgTag({alt: alt, title: title});
+		expect(svg.indexOf('aria-labelledby="custom qrcode-description"') >= 0).to.be.true;
+		expect(svg).to.equal(qr.createSvgTag(2, 8, 'Details', title));
+	});
+
 	it('should generate correct GIF image tag', function(){
 		var sourceText = 'http://www.example.com/ążśźęćńół';
 		var correctImgTag = '<img src="data:image/gif;base64,R0lGODdhSgBKAIAAAAAAAP///ywAAAAASgBKAAAC/4yPqcvtD6OctNqLs968+w+G4kiWZgKk6roa7ZEiccACco1TeE6r9997uXYsna0xmw0VLyXsyHBCpKijk9qEPh1UrrXYAy4Xu3FtLEmCr9pucP3NGofyN9peBZ7DE3W9Tqd15+fDlxZXiPVlltiGqDb3BpnHRzj4uNgnSHkjZCiZGbXpRVrlyQZINopE9Jc5CdtaeCj7asvIWEvimet4oqkYKDZiCSrMWtobmcW8esfki2exN4XY2cj7aZQtehxIGHwR+41dDg3tdogLCm7N+ZTOOom+irqZGk//DF/vqDiv7cEpTMW4CZxVYSC5gghpOTt46dg4PGxE5aNUkeItje3Drm3zh9DewIytPl7LuBCkHiImpbEjaAvlloTm+DVzJXNftZM89lAz5vLiOZs94YysqZNmtZ8/vQiFeJApmKUPu30qU6mhKola1V0t6g2ZxqcaAK4biraE2axW004LyeNs1loGHfIkGY3uVLV7Ge4rSayvu7WAHQIGGMvn4KqqdLGd2S5xKE2lit2dfIlswJVhU/5VSRmoyEbr9NbdKhqkq156l8GJCFQZ0aRWFcOWGtZ2aN2IN3LlvPv149Kg8UZqi5ElP+JvkyXH+ns4MFnR/+0F/vEw6YDQk//6Dj68+PHky5s/jz69+vULCgAAOw==" width="74" height="74"/>';
